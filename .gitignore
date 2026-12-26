@@ -1,0 +1,6 @@
+_work/
+out/
+*.flightbundle/
+*.jar
+.DS_Store
+.env

@@ -1,0 +1,89 @@
+{
+  "title": "Agent build session fixture for the flight recorder",
+  "agent": "coding agent with PICO CLI workflow (fixture)",
+  "startedAt": "2026-12-26T03:00:00Z",
+  "steps": [
+    {
+      "ts": "2026-12-26T03:00:00Z",
+      "elapsedMs": 0,
+      "kind": "prompt",
+      "action": "Prompt: create a three window spatial replay app",
+      "status": "ok"
+    },
+    {
+      "ts": "2026-12-26T03:00:04Z",
+      "elapsedMs": 4120,
+      "kind": "cli",
+      "action": "pico-cli project create --template spatial-kotlin",
+      "detail": "project created under /home/fixturebuilder/pico/app",
+      "status": "ok"
+    },
+    {
+      "ts": "2026-12-26T03:00:19Z",
+      "elapsedMs": 15030,
+      "kind": "cli",
+      "action": "pico-cli emulator start",
+      "detail": "emulator booted",
+      "status": "ok",
+      "screenshot": "step_01_emulator.png"
+    },
+    {
+      "ts": "2026-12-26T03:01:02Z",
+      "elapsedMs": 22110,
+      "kind": "build",
+      "action": "./gradlew assembleDebug",
+      "detail": "BUILD SUCCESSFUL in 22s; cache at /Users/fixturemac/Library/Caches",
+      "status": "ok",
+      "screenshot": "step_02_emulator.png"
+    },
+    {
+      "ts": "2026-12-26T03:01:20Z",
+      "elapsedMs": 3100,
+      "kind": "cli",
+      "action": "pico-cli app install",
+      "detail": "installed on emulator; three windows visible",
+      "status": "ok"
+    },
+    {
+      "ts": "2026-12-26T03:01:31Z",
+      "elapsedMs": 900,
+      "kind": "cli",
+      "action": "pico-cli app launch",
+      "status": "fail",
+      "detail": "first launch crashed: missing window id",
+      "screenshot": "step_03_emulator.png"
+    },
+    {
+      "ts": "2026-12-26T03:02:10Z",
+      "elapsedMs": 18000,
+      "kind": "build",
+      "action": "./gradlew assembleDebug",
+      "detail": "fixed window id, BUILD SUCCESSFUL",
+      "status": "ok"
+    },
+    {
+      "ts": "2026-12-26T03:02:25Z",
+      "elapsedMs": 1200,
+      "kind": "cli",
+      "action": "pico-cli app launch",
+      "status": "ok",
+      "screenshot": "step_04_emulator.png"
+    },
+    {
+      "ts": "2026-12-26T03:02:40Z",
+      "elapsedMs": 800,
+      "kind": "cli",
+      "action": "pico-cli capture screenshot",
+      "detail": "captured emulator frame",
+      "status": "ok"
+    },
+    {
+      "ts": "2026-12-26T03:03:00Z",
+      "elapsedMs": 5400,
+      "kind": "check",
+      "action": "unit tests",
+      "detail": "unit tests finished",
+      "status": "ok"
+    }
+  ]
+}

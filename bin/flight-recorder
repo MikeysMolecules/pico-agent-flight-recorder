@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Runs the Agent Flight Recorder command line tool from the built jar.
+# Usage: bin/flight-recorder <record|verify|scene> ...
+set -euo pipefail
+cd "$(dirname "$0")/.."
+OUT="${AFR_OUT:-out}"
+JAVA="${JAVA:-java}"
+exec "$JAVA" -jar "$OUT/flight-recorder.jar" "$@"

@@ -1,0 +1,24 @@
+{
+  "checks": [
+    {
+      "name": "compile",
+      "status": "ok",
+      "detail": "assembleDebug succeeded on second build"
+    },
+    {
+      "name": "unit tests",
+      "status": "ok",
+      "detail": "fixture check"
+    },
+    {
+      "name": "adversarial pass",
+      "status": "warn",
+      "detail": "fixture check, pending"
+    },
+    {
+      "name": "Layer 1 scan",
+      "status": "ok",
+      "detail": "fixture check"
+    }
+  ]
+}
